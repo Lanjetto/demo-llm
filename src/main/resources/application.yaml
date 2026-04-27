@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: "demo_llm"
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: hnsw
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gemma3:4b-it-q4_K_M
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mydatabase
+    username: myuser
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  liquibase:
+    enabled: false
+app:
+  maxMessages: 10
+

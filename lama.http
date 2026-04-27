@@ -1,0 +1,20 @@
+GET http://172.18.218.234:11434/api/tags
+
+
+
+### POST Ollama Gemma3 Generate
+POST http://172.21.139.49:11434/api/generate
+Content-Type: application/json
+
+{
+  "model": "gemma3:4b-it-q4_K_M",
+  "prompt": "Как меня зовут",
+  "stream": false,
+  "options": {
+    "num_predict": 100,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "repeat_penalty": 1.1
+  }
+}
